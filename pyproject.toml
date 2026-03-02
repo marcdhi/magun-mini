@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "magun-mini"
+version = "0.1.0"
+description = "A minimal coding agent with a tiny core and a powerful extension system"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Mardav Gandhi", email = "gandhi.mardav@gmail.com" },
+]
+keywords = ["agent", "coding-agent", "llm", "cli", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Topic :: Software Development",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "rich>=13.0",
+]
+
+[project.scripts]
+magun = "magun_mini.cli:main"
+
+[project.optional-dependencies]
+anthropic = [
+    "anthropic>=0.40",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "anthropic>=0.40",
+]
+
+[project.urls]
+Homepage = "https://github.com/marcdhi/magun-mini"
+Repository = "https://github.com/marcdhi/magun-mini"
+Issues = "https://github.com/marcdhi/magun-mini/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/magun_mini"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=magun_mini --cov-report=term-missing"
